@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://vedanshbaranwal.github.io/photography-portfolio/sitemap.xml
