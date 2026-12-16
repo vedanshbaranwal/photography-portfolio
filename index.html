@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Light, ritual and altitude</title>
+<title>Vedansh Baranwal · Photography</title>
 <meta name="claude:search" content="A dark, gallery-style photography portfolio of 65 photographs from Nepal in five series: highlights, streets and festivals, Mustang, sky and land, and still lifes of light and glass. A slideshow of highlights opens the page; visitors filter the masonry grid by series and open any photo full screen with a thumbnail strip, arrows, keys or swipes. Like a photographer's personal site or an art school portfolio.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -103,6 +103,14 @@ nav .links a:hover{color:var(--ink)}
 .series span{color:var(--mute);font-size:14px}
 .series .ar{font-size:20px;color:var(--mute);padding-right:8px}
 
+.by{display:block;color:var(--mute);font-size:15px;margin-bottom:18px;animation:fade 1s both}
+.ig{margin-top:32px;display:grid;gap:10px;max-width:420px}
+.ig h3{font-size:28px;margin-bottom:4px}
+.ig a{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:52px;padding:0 18px;border:1px solid var(--line);border-radius:99px;text-decoration:none;background:var(--bg);transition:border-color .25s,transform .25s}
+.ig a:hover{border-color:var(--mute);transform:translateX(4px)}
+.ig b{font-weight:700}
+.ig span{color:var(--mute);font-size:14px}
+.fl{display:flex;gap:20px;flex-wrap:wrap}
 footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--mute);font-size:14px;padding:32px max(5vw,16px)}
 
 /* viewer */
@@ -143,12 +151,13 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:
 <body>
 <script>document.documentElement.classList.add("js")</script>
 <nav>
- <a class="name" href="#top" id="nm">Light, Ritual &amp; Altitude</a>
- <span class="links"><a href="#work">Work</a><a href="#about">About</a><a href="#series">Series</a></span>
+ <a class="name" href="#top" id="nm">Vedansh Baranwal</a>
+ <span class="links"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Instagram</a></span>
 </nav>
 
 <header class="band" id="top"><div class="wrap hero">
  <div>
+  <span class="by">Photographs by Vedansh Baranwal</span>
   <h1><span><i>Light, ritual</i></span><span><i><em>&amp;</em> altitude</i></span></h1>
   <div class="fade">
    <p>Photographs from Kathmandu’s festival squares, the high desert of Mustang, skies closer to home, and small studio experiments with glass, fire and colour.</p>
@@ -176,11 +185,15 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:
   <p>I photograph with a phone, mostly in Nepal. What draws me in is light that doesn't stay: festival fires, dusk over temple roofs, the first sun on a Himalayan peak, a lamp inside a glass bottle.</p>
   <p>The series move from crowded streets out to empty mountains and open sky, then back indoors to small objects I light and arrange myself.</p>
   <p class="note">Draft statement, rewrite it in your own words before sharing.</p>
+  <div class="ig" id="contact"><h3>Follow the work</h3>
+   <a href="https://www.instagram.com/photoandfly" target="_blank" rel="noopener"><b>@photoandfly</b><span>Photography</span></a>
+   <a href="https://www.instagram.com/vedanshbaranwal" target="_blank" rel="noopener"><b>@vedanshbaranwal</b><span>Personal</span></a>
+  </div>
  </div>
  <div class="series" id="series"></div>
 </div></section>
 
-<footer><span id="foot">© 2026 · All photographs are my own</span><a href="#top">Back to top ↑</a></footer>
+<footer><span id="foot">© 2026 Vedansh Baranwal · All photographs are my own</span><span class="fl"><a href="https://www.instagram.com/photoandfly" target="_blank" rel="noopener">Instagram @photoandfly</a><a href="#top">Back to top ↑</a></span></footer>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer">
  <div class="top"><span class="ctr" id="lbc"></span><button class="rb" id="lbx" aria-label="Close">✕</button></div>
@@ -191,7 +204,7 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:
 
 <script>
 {
-const NAME = ""; // your full name, e.g. "Firstname Lastname"
+const NAME = "Vedansh Baranwal";
 
 const S = {
  hi:{t:"Highlights",d:"The eight photographs I would show first: festival streets, a mountain at first light, and light caught inside glass.",cv:"flag-seller"},
@@ -271,7 +284,7 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 $("n").textContent = P.length;
-if (NAME) { $("nm").textContent = NAME; $("foot").textContent = "© 2026 " + NAME + " · All photographs are my own"; document.title = NAME + " · Photography"; }
+if (NAME) { $("nm").textContent = NAME; document.title = NAME + " · Photography"; }
 
 // ---- grid ----
 $("grid").innerHTML = P.map((p,i)=>`<button class="tile rv" data-s="${p[3]}" data-i="${i}" aria-label="Open ${esc(p[1])}"><img src="img/${p[0]}_t.jpg" width="${p[4]}" height="${p[5]}" loading="lazy" decoding="async" alt="${esc(p[1])}"><span class="cap"><b>${esc(p[1])}</b><span>${esc(p[2])}</span></span></button>`).join("");
